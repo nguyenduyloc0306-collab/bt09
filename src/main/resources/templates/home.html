@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trang chủ - IOTSTAR LOGIN</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="container">
+    <section class="hero">
+        <p class="eyebrow">SPRING BOOT 4 · SPRING SECURITY 7</p>
+        <h1>Ví dụ 1 — Đăng nhập và phân quyền</h1>
+        <p>Ứng dụng minh họa xác thực bằng email, mã hóa BCrypt, phân quyền USER/ADMIN và hiển thị thông tin tài khoản ở header.</p>
+        <div class="actions" th:if="${currentUser == null}">
+            <a class="btn primary" th:href="@{/login}">Đăng nhập</a>
+        </div>
+        <div class="signed-in" th:if="${currentUser != null}">
+            <h2>Xin chào, <span th:text="${currentUser.fullName}">User</span>!</h2>
+            <p>Bạn đã đăng nhập thành công bằng <strong th:text="${currentUser.email}">email</strong>.</p>
+            <p>Vai trò hiện tại: <strong th:text="${currentUser.roleName}">USER</strong></p>
+        </div>
+    </section>
+    <section class="info-grid">
+        <article class="info-card"><h3>Authentication</h3><p>Spring Security xác thực email và mật khẩu từ SQL Server.</p></article>
+        <article class="info-card"><h3>Authorization</h3><p>ADMIN được truy cập dashboard; USER chỉ truy cập tài nguyên yêu cầu đăng nhập.</p></article>
+        <article class="info-card"><h3>MapStruct</h3><p>Chuyển Entity User sang UserDTO trước khi đưa dữ liệu lên giao diện.</p></article>
+    </section>
+</main>
+<footer class="footer">Spring Boot 4 · Thymeleaf · SQL Server</footer>
+</body>
+</html>

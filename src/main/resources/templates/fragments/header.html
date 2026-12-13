@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header" class="topbar">
+    <a class="brand" th:href="@{/}">IOTSTAR LOGIN</a>
+    <nav>
+        <a th:href="@{/}">Trang chủ</a>
+        <a th:href="@{/dashboard}" th:if="${currentUser != null and currentUser.roleName == 'ADMIN'}">Dashboard Admin</a>
+    </nav>
+    <div class="account" th:if="${currentUser != null}">
+        <div class="account-info">
+            <strong th:text="${currentUser.fullName}">Tên người dùng</strong>
+            <span th:text="${currentUser.email}">email@example.com</span>
+            <small th:text="${currentUser.roleName}">USER</small>
+        </div>
+        <form th:action="@{/logout}" method="post">
+            <button class="link-button" type="submit">Đăng xuất</button>
+        </form>
+    </div>
+    <a class="login-link" th:if="${currentUser == null}" th:href="@{/login}">Đăng nhập</a>
+</header>
+</body>
+</html>

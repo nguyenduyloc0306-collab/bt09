@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dashboard Admin</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="container"><section class="panel"><p class="eyebrow">ADMIN AREA</p><h1>Dashboard quản trị</h1><p>Xin chào <strong th:text="${currentUser.fullName}">Admin</strong>. Bạn đang đăng nhập với quyền ADMIN.</p><p>Trang này được bảo vệ bởi <code>hasRole('ADMIN')</code> trong SecurityConfig.</p></section></main>
+</body></html>
