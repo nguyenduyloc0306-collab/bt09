@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-Springboot19Application<vn.iotstar-springboot1-9>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "vn.iotstar.Springboot19Application",
+            "projectName": "vn.iotstar-springboot1-9",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
