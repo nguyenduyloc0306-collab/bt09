@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-ShopApplication<vn.iotstar-shop-springboot-4-1-1>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "vn.iotstar.ShopApplication",
+            "projectName": "vn.iotstar-shop-springboot-4-1-1",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
